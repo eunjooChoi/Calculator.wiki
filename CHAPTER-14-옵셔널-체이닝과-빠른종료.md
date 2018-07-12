@@ -104,7 +104,7 @@ func usingGuard() {
         return
     }
     
-    // 위의 guard에서 사용한 let 변수를 계속 사용할 수 있다.
+    // 위의 guard에서 옵셔널 바인딩을 위해 사용했던 상수를 지역 상수처럼 사용할 수 있다.
     guard let uDiscpline = uCollege.discplines else{
         print("Discpline is nil")
         return
