@@ -134,6 +134,13 @@ func usingGuard() {
 #### 옵셔널 체이닝을 통해 값 출력
 ````swift
 
+// 옵셔널 체이닝을 통해 변수를 출력할 수 있다.
+print(myCity.college?.discplines?.student?.name) //Optional("eunjoo")
+
+// 옵셔널 체이닝을 통해 변수 뿐만 아니라 메서드도 호출할 수 있다.
+let finalStudentFunction = myCity.college?.discplines?.student?.printDetails()
+print(finalStudentFunction)
+
 if let finalStudent = myCity.college?.discplines?.student {
     print("optional chaining: \(finalStudent.printDetails())")
 }
