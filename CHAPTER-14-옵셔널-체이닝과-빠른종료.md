@@ -156,6 +156,6 @@ if let finalStudent = myCity.college?.discplines?.student {
 	* 조건이 false인 경우만 필요할 때(예외처리) if-else 대신 guard를 사용하는 것이 훨씬 간단할 것 같다.
 
 * ### 실제로 사용해 본 뒤 느낀점 (옵셔널 체이닝)
-	* if let 구문을 사용하는 것 보다 훨씬 더 간편하게 값에 접근할 수 있다는 점이 좋았다.
+	* if let 구문을 사용하는 것 보다 훨씬 더 간단하게 값에 접근할 수 있다는 점이 좋았다.
 
 	
