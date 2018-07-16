@@ -28,14 +28,89 @@ convertedValue = 5.5            // Error!
 
 * 인스턴스가 어떤 클래스(또는 어떤 클래스의 자식클래스)의 인스턴스인지 타입을 확인해볼 수 있다.
     * 반환 값은 true / false이다.
-* Meta Type
-    * 인스턴스 self와 타입 self의 의미
+````swift
+class MediaItem {
+    var name: String
+    init(name: String) {
+        self.name = name
+    }
+}
+
+class Movie: MediaItem {
+    var director: String
+    init(name: String, director: String) {
+        self.director = director
+        super.init(name: name)
+    }
+}
+
+class Song: MediaItem {
+    var artist: String
+    init(name: String, artist: String) {
+        self.artist = artist
+        super.init(name: name)
+    }
+}
+
+let library = [
+    Movie(name: "앤트맨과 와스프", director: "페이튼 리드"),
+    Song(name: "뚜두뚜두", artist: "블랙핑크"),
+    Movie(name: "마녀", director: "박훈정"),
+    Song(name: "붕붕", artist: "하온"),
+    Song(name: "마음셔틀금지", artist: "프롬")
+]                    // library는 MediaItem 배열로 타입 추론된다.
+````
+
+* library에 Movie와 Song 인스턴스가 저장되어 있지만 타입 추론은 MediaItem으로 된다.
+* 해당 배열을 반복문을 통해 접근하게 되면 Movie나 Song이 아닌 MediaItem으로 접근하기 때문에 요소의 타입을 체크하거나 다운캐스팅을 해야한다.
+
+* is를 사용하여 접근하는 방법
+````swift
+var movieCount = 0
+var songCount = 0
+
+for item in library {
+    if item is Movie {
+        movieCount += 1
+    } else if item is Song {
+        songCount += 1
+    }
+}
+
+print("Library에는 \(movieCount)개의 영화와 \(songCount)개의 노래가 있음.")
+// Library에는 2개의 영화와 3개의 노래가 있음.
+````
+* is를 통한 반환값은 true/false로 나타난다. 
+* if item is Movie는 item이 Movie 타입인지를 확인 한 뒤 맞으면 true, 틀리면 false를 반환한다.
+
 ## 19.4 다운캐스팅 (as)
 * 자식 클래스의 인스턴스가 부모 클래스의 인스턴스인양 행세하는 것.
 * Type Cast Oprator
+    > 다운캐스팅은 실패의 여지가 있기 때문에 ?와 !가 붙을 수 있다. (타입 변환이 안되면 실패)
     * as?
+        * 다운캐스팅이 실패했을 경우 nil을 반환한다.
     * as!
+        * 다운캐스팅이 실패할 경우 런타임 에러가 난다. (다운 캐스팅을 강제하는 것이기 때문)
     * as (항상 성공하는 다운캐스팅)
+        * 컴파일러가 다운캐스팅을 확신할 수 있는 경우에 사용한다.
+        * 캐스팅하려는 타입이 같은 타입이거나 부모클래스 타입이라는 것을 알 때.
+
+````swift
+for item in library {
+    if let movie = item as? Movie {
+        print("Movie: \(movie.name)")
+    } else if let song = item as? Song {
+        print("Song: \(song.name)")
+    }
+}
+
+// Movie: 앤트맨과 와스프
+// Song: 뚜두뚜두
+// Movie: 마녀
+// Song: 붕붕
+// Song: 마음셔틀금지
+````
+
 ## 19.5 Any, AnyObject의 타입 캐스팅
 * Any, AnyObject : 특정 타입을 지정하지 않고 여러 타입의 값을 할당할 수 있는 타입.
     > Any는 함수 타입을 포함한 모든 타입, AnyObject는 클래스 타입만 뜻한다.
