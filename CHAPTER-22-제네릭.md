@@ -1,0 +1,68 @@
+## 제네릭의 필요성
+
+* 어떤 타입에도 유연하게 대응할 수 있다.
+* 재사용하기도 쉽고, 코드의 중복을 줄일 수 있다.
+	* ex) 덧셈 함수를 Double, Int 두 가지 버전으로 만드는 것 보다 제네릭 함수로 구현하는 것
+	* Array는 제네릭으로 되어있기 때문에 Int, String 등 여러 타입을 요소로 갖는 배열을 가질 수 있다.
+
+## Any가 아닌 제네릭이어야 하는 이유
+
+* Any 코드
+````swift
+func swapTwoValues(_ a: inout Any, _ b: inout Any) {
+    let tempA = a
+    a = b
+    b = tempA
+}
+
+/*
+var stringOne: String = "A"
+var stringTwo: String = "B"
+
+Cannot pass immutable value as inout argument: implicit conversion from 'String' to 'Any' requires a temporary
+Any가 아닌 String 타입이기 때문에 함수의 매개변수로 넘겨줄 수 없다.
+*/
+swapTwoValues(&stringOne, &stringTwo)
+
+var anyOne: Any = 1
+var anyTwo: Any = "Two"
+
+swapTwoValues(&anyOne, &anyTwo)
+print("\(anyOne), \(anyTwo)")   // "Two", 1
+````
+* Any의 문제점
+	1. Any 타입의 매개변수를 가졌을 때는 함수 호출 시 Any로 전달 되어야 한다.
+	2. 함수의 인자로 Int, Int 또는 Double, Double와 같이 같은 타입만 전달하고 싶은데 Any는 이런 제한을 둘 수 없다.
+
+* 제네릭 함수
+	* 실제 타입 대신 플레이스홀더(T)를 사용한다.
+		* 제네릭으로 구현하기위한 함수 뒤에. <T>를 명시한 뒤 필요한 매개변수에 T로 명시한다.
+		* 매개변수로 플레이스홀더 타입이 T인 두 매개변수가 있다면 두 변수는 같은 타입을 취급한다.
+		* 여러개의 타입 매개변수를 갖고 싶다면 **<T, U, V>**처럼 지정하면 사용할 수 있다.
+	* T의 타입은 함수가 호출되는 순간 결정된다.
+````swift
+func swapTwoValues<T>(_ a: inout T, _ b: inout T) {
+    let tempA: T = a
+    a = b
+    b = tempA
+}
+
+var stringOne: String = "A"
+var stringTwo: String = "B"
+
+swapTwoValues(&stringOne, &stringTwo)
+print("\(stringOne), \(stringTwo)") // B, A
+
+var anyOne: Any = 1
+var anyTwo: Any = "Two"
+
+swapTwoValues(&anyOne, &anyTwo)
+print("\(anyOne), \(anyTwo)")   // 같은 Any 타입이므로 Two, 1 출력
+
+swapTwoValues(&anyOne, &stringTwo)
+print("\(anyOne), \(stringTwo)")   // 다른 타입이므로 에러
+````
+## 22.2 제네릭 타입, 확장
+## 22.4 타입 제약
+## 22.5 프로토콜의 연관타입
+## 22.6 제네릭 서브스크립트
