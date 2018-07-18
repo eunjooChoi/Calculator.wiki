@@ -89,7 +89,7 @@ extension ParsingData {
     }
 }
 ````
-<img width="199" alt="parsingprint" src="https://user-images.githubusercontent.com/22000470/42887890-f7985302-8ae1-11e8-9019-1701c94fa2a3.png">
+![image](https://user-images.githubusercontent.com/22000470/42888238-c783ac7e-8ae2-11e8-955e-4bafafcfc5ef.png)
 ## 22.4 타입 제약
 * 제네릭 함수가 처리해야 할 기능이 특정 타입에 한정되어야만 사용할 수 있을 때 (뺄셈 함수를 만들려면 매개변수로 뺄셈이 가능한 타입이 와야한다.)
 * 제네릭 타입을 특정 프로토콜을 따르는 타입만 사용할 수 있도록 제약을 두어야 할 때
