@@ -81,7 +81,8 @@ struct ParsingData<T: Decodable>: Decodable{
 ````swift
 // 타입 매개변수를 명시하지 않는다.
 extension ParsingData {
-    func printData(_ data: [T]?) {   // 여기서 사용하는 T는 ParsingData 구조체에서 명시했던 T이다.
+    // 여기서 사용하는 T는 ParsingData 구조체에서 명시했던 T이다.
+    func printData(_ data: [T]?) {  
         print("printData")
         for item in data! {
                 print(item)
