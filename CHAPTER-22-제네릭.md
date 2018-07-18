@@ -38,7 +38,7 @@ print("\(anyOne), \(anyTwo)")   // "Two", 1
 	* 실제 타입 대신 플레이스홀더(T)를 사용한다.
 		* 제네릭으로 구현하기위한 함수 뒤에. <T>를 명시한 뒤 필요한 매개변수에 T로 명시한다.
 		* 매개변수로 플레이스홀더 타입이 T인 두 매개변수가 있다면 두 변수는 같은 타입을 취급한다.
-		* 여러개의 타입 매개변수를 갖고 싶다면 **<T, U, V>**처럼 지정하면 사용할 수 있다.
+		* 여러개의 타입 매개변수를 갖고 싶다면 <T, U, V>처럼 지정하면 사용할 수 있다.
 	* T의 타입은 함수가 호출되는 순간 결정된다.
 ````swift
 func swapTwoValues<T>(_ a: inout T, _ b: inout T) {
@@ -62,7 +62,35 @@ print("\(anyOne), \(anyTwo)")   // 같은 Any 타입이므로 Two, 1 출력
 swapTwoValues(&anyOne, &stringTwo)
 print("\(anyOne), \(stringTwo)")   // 다른 타입이므로 에러
 ````
-## 22.2 제네릭 타입, 확장
+## 22.2 제네릭 타입
+* 제네릭은 타입에도 사용할 수 있다.
+
+````swift
+struct ParsingData<T: Decodable>: Decodable{
+    let lastBuildDate: String
+    let total: Int
+    let start: Int
+    let display: Int
+    var items: [T]?
+}
+````
+* ParsingData는 items 배열에 Blog, News, Shop, Image, Movie형 구조체 타입으로 데이터를 받기 위해 제네릭을 사용하였다.
+
+## 22.3 제네릭 타입 확장
+* 익스텐션을 통해 제네릭을 사용하는 타입에 기능을 추가할 때는 익스텐션 정의에 타입 매개변수를 명시하지 않는다.
+````swift
+// 타입 매개변수를 명시하지 않는다.
+extension ParsingData {
+    func printData(_ data: [T]?) {   // 여기서 사용하는 T는 ParsingData 구조체에서 명시했던 T이다.
+        print("printData")
+        for item in data! {
+                print(item)
+        }
+    }
+}
+````
+("https://user-images.githubusercontent.com/22000470/42886284-1cc226de-8ade-11e8-9100-4abad0ba8660.png")
+
 ## 22.4 타입 제약
 ## 22.5 프로토콜의 연관타입
 ## 22.6 제네릭 서브스크립트
