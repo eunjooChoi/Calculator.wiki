@@ -89,8 +89,24 @@ extension ParsingData {
     }
 }
 ````
-("https://user-images.githubusercontent.com/22000470/42886284-1cc226de-8ade-11e8-9100-4abad0ba8660.png")
-
+<img width="199" alt="parsingprint" src="https://user-images.githubusercontent.com/22000470/42887890-f7985302-8ae1-11e8-9019-1701c94fa2a3.png">
 ## 22.4 타입 제약
+* 제네릭 함수가 처리해야 할 기능이 특정 타입에 한정되어야만 사용할 수 있을 때 (뺄셈 함수를 만들려면 매개변수로 뺄셈이 가능한 타입이 와야한다.)
+* 제네릭 타입을 특정 프로토콜을 따르는 타입만 사용할 수 있도록 제약을 두어야 할 때
+````swift
+// Decodable은 프로토콜이다.
+struct ParsingData<T: Decodable>: Decodable{
+    let lastBuildDate: String
+    let total: Int
+    let start: Int
+    let display: Int
+    var items: [T]?
+}
+````
+* ParsingData의 타입 매개변수 T는 Decodable 프로토콜을 준수하는 타입만 가능하게 제약을 둘 수 있다.
+* **단, 타입 제약에 올 수 있는 타입은 클래스 타입 또는 프로토콜만 가능**
+
 ## 22.5 프로토콜의 연관타입
+
+
 ## 22.6 제네릭 서브스크립트
