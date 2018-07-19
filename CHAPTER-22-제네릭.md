@@ -82,10 +82,12 @@ struct ParsingData<T: Decodable>: Decodable{
 // 타입 매개변수를 명시하지 않는다.
 extension ParsingData {
     // 여기서 사용하는 T는 ParsingData 구조체에서 명시했던 T이다.
-    func printData(_ data: [T]?) {  
+    func printData(_ data: [T]?) {
         print("printData")
-        for item in data! {
+        if let data = data {
+            for item in data {
                 print(item)
+            }
         }
     }
 }
@@ -110,6 +112,39 @@ struct ParsingData<T: Decodable>: Decodable{
 * **단, 타입 제약에 올 수 있는 타입은 클래스 타입 또는 프로토콜만 가능**
 
 ## 22.5 프로토콜의 연관타입
-
+* 연관타입(Associated Type): 프로토콜에서 사용할 수 있는 플레이스홀더 이름
+* 프로토콜에서 연관 타입을 정의하면 프로토콜 정의 내부에서 사용할 타입이 뭔지는 모르지만 하나의 타입임을 알 수 있다.
+````swift
+protocol Container {
+    associated type ItemType        // 연관 타입을 하나 지정해두었다.
+    var count: Int { get }
+    mutating func append (_ item: ItemType)
+    subscript(i: Int) -> ItemType { get }
+````
+* 해당 프로토콜을 준수하기 위해서는 위 세 가지 조건을 충족해야하지만, 구현시 반환타입이나 매개변수의 타입이 어떤것이던 한가지이기만 하면 된다.
 
 ## 22.6 제네릭 서브스크립트
+````swift
+// extension으로 제네릭 서브스크립트 작성
+extension ParsingData {
+    subscript<T: Decodable>(_ index: Int) -> T? {
+        if let data = self.items {
+            let count = data.count
+            guard index >= 0, index < count else{
+                return nil
+            }
+            return data[index] as? T
+        }
+        
+        return nil
+    }
+}
+````
+
+````swift
+// JSON 디코딩 후 서브스크립트로 item 배열의 0번째 아이템 출력
+if let data: ParsingBlog = parsingResult[0] {         // parsingResult.items[0]과 같은 동작
+          print("generic extension result")
+          print(data)
+}
+````
